@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Drawing App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <h1>Drawing App</h1>
+    <div class="controls">
+      <div class="tools">
+        <button class="tool active" data-tool="brush" id="tool-brush">Štětec (B)</button>
+        <button class="tool" data-tool="line" id="tool-line">Čára (L)</button>
+        <button class="tool" data-tool="rect" id="tool-rect">Obdélník (R)</button>
+        <button class="tool" data-tool="circle" id="tool-circle">Kruh (C)</button>
+        <button class="tool" data-tool="fill" id="tool-fill">Výplň (F)</button>
+        <button class="tool" data-tool="eyedropper" id="tool-eye">Kapátko (I)</button>
+      </div>
+
+      <label>Barva: <input id="color" type="color" value="#000000"></label>
+      <div class="color-history" id="colorHistory"></div>
+
+      <label>Tloušťka: <input id="size" type="range" min="1" max="50" value="5"><span id="sizeVal">5</span> px</label>
+
+      <button id="eraser">Guma</button>
+      <button id="clear">Vyčistit</button>
+      <button id="undo">Undo</button>
+      <button id="redo">Redo</button>
+
+      <label>Pozadí:
+        <select id="bgChoice">
+          <option value="transparent">Průhledné</option>
+          <option value="white">Bílé</option>
+          <option value="color">Barva...</option>
+        </select>
+        <input id="bgColor" type="color" value="#ffffff" style="display:none;">
+      </label>
+
+      <label>Velikost plátna: W <input id="canvasW" type="number" min="100" value="800" style="width:80px;"> × H <input id="canvasH" type="number" min="100" value="600" style="width:80px;"><button id="applySize">Nastavit</button></label>
+
+      <button id="download">Stáhnout PNG</button>
+    </div>
+
+    <div class="canvas-wrap">
+      <div class="canvas-container" style="position:relative; display:inline-block;">
+        <canvas id="canvas" width="800" height="600"></canvas>
+        <canvas id="overlay" width="800" height="600" style="position:absolute; left:0; top:0; pointer-events:none;"></canvas>
+      </div>
+    </div>
+
+    <p class="hint">Tip: Ctrl+Z pro undo (podpora klávesových zkratek)</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
